@@ -1,5 +1,6 @@
 package org.paperlink.rcp.http;
 
+import org.paperlink.rcp.Config;
 import org.paperlink.rcp.image.TagProfile;
 import org.paperlink.rcp.service.Services;
 import org.springframework.http.MediaType;
@@ -26,14 +27,15 @@ public class LegacyController {
     @GetMapping("/sysinfo")
     public Map<String,Object> systemInfo() {
         var config = services.config();
-        return Map.of("env", "conbee", "buildversion", "0.6.0",
+        return Map.of("env", config.profile().name(), "buildversion", "0.6.0",
                 "mac", config.mac().substring(4), "channel", config.channel());
     }
 
     @GetMapping("/get_ap_config")
     public Map<String,Object> apConfig() {
-        return Map.of("alias", "PaperLink RCP", "channel", services.config().channel(),
-                "shorten", 0, "env", "conbee");
+        var config = services.config();
+        return Map.of("alias", "PaperLink RCP", "channel", config.channel(),
+                "shorten", 0, "env", config.profile().name());
     }
 
     @GetMapping("/get_wifi_config")
