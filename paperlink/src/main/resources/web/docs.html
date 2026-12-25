@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PaperLink API</title></head>
+<body style="font:16px system-ui;max-width:900px;margin:3rem auto;padding:0 1rem">
+<h1>PaperLink RCP API</h1><p><a href="./">Dashboard</a> · <a href="./openapi.json">OpenAPI specification</a></p>
+<h2>Native API</h2><ul><li>GET /api/status</li><li>GET /api/tags</li><li>POST /api/tags/{mac}/image — multipart field <code>file</code>, optional query parameters color, width, height, rotation</li><li>POST /api/tags/{mac}/settings — multipart or URL-encoded fields alias, interval</li><li>GET /api/tags/{mac}/preview/{state} — current or pending</li></ul>
+<h2>Radio settings API</h2><ul><li>GET /api/radio/settings — current configuration</li><li>GET /api/radio/profiles — supported profiles</li><li>GET /api/radio/devices — available serial devices</li><li>PUT /api/radio/settings — complete JSON configuration</li><li>POST /api/radio/reconnect — reconnect using saved configuration</li></ul>
+<h2>Compatibility API</h2><ul><li>GET /get_db, /sysinfo, /get_ap_config, /get_wifi_config</li><li>GET /tagtypes/{filename}, /current/{mac}.raw</li><li>POST /imgupload — multipart MAC and image</li><li>WebSocket /ws — tag and system updates</li></ul>
+</body></html>

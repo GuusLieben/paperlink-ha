@@ -1,0 +1,33 @@
+configuration:
+  configuration_source:
+    name: Radio configuration source
+    description: Use Home Assistant options on each start, or manage the radio from PaperLink's dashboard.
+  radio_profile:
+    name: Radio profile
+    description: Select the profile matching your radio and its RCP firmware.
+  serial_device:
+    name: Serial device
+    description: Select the USB serial device. Omit for ConBee II auto-detection; required for OpenThread RCP when enabled.
+  channel:
+    name: Radio channel
+    description: IEEE 802.15.4 channel (11–26). Match your existing tags.
+  baudrate:
+    name: UART baud rate
+    description: Use 0 for the profile default (115200 for ConBee II, 460800 for OpenThread).
+  rtscts:
+    name: Hardware flow control
+    description: Enable RTS/CTS only if required by the radio firmware.
+  xonxoff:
+    name: Software flow control
+    description: Enable XON/XOFF only if required by the radio firmware.
+  radio_enabled:
+    name: Enable radio
+    description: Enable after choosing the correct profile and serial device.
+  ap_mac:
+    name: Access point MAC
+    description: 16 hexadecimal characters. Preserve this address when migrating an existing server.
+  enable_integration_api:
+    name: Enable direct integration API
+    description: Allow access outside authenticated ingress. Also set a host port in Network if needed. The API has no built-in authentication.
+network:
+  8000/tcp: OpenEPaperLink integration API (trusted LAN only)

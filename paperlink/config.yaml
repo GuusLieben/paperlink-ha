@@ -1,0 +1,46 @@
+name: PaperLink
+version: "0.6.0"
+slug: paperlink
+description: OpenEPaperLink access point for USB IEEE 802.15.4 radios
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+stage: experimental
+init: true
+timeout: 30
+backup: cold
+uart: true
+udev: true
+ingress: true
+ingress_port: 8099
+panel_title: PaperLink
+panel_icon: mdi:monitor-dashboard
+ports:
+  8000/tcp: null
+ports_description:
+  8000/tcp: OpenEPaperLink API (optional, trusted LAN only)
+environment:
+  OEPL_HA_APP: "true"
+options:
+  configuration_source: home_assistant
+  radio_profile: conbee-ii
+  channel: 25
+  baudrate: 0
+  rtscts: false
+  xonxoff: false
+  radio_enabled: false
+  ap_mac: "0200000000000001"
+  enable_integration_api: false
+schema:
+  configuration_source: list(home_assistant|dashboard)
+  radio_profile: list(conbee-ii|sonoff-zbdongle-e|openthread)
+  serial_device: "device(subsystem=tty)?"
+  channel: int(11,26)
+  baudrate: int(0,4000000)
+  rtscts: bool
+  xonxoff: bool
+  radio_enabled: bool
+  ap_mac: "match(^[0-9A-Fa-f]{16}$)"
+  enable_integration_api: bool

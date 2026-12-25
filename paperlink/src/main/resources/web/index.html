@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperLink RCP</title>
+  <link rel="stylesheet" href="./static/style.css">
+  <script src="./static/dashboard.js" type="module"></script>
+  <script src="./static/radio-settings.js" type="module"></script>
+</head>
+<body>
+  <h1>PaperLink RCP</h1>
+  <p id="status" role="status"></p>
+  <section class="radio-panel" aria-labelledby="radio-title">
+    <div class="radio-heading">
+      <h2 id="radio-title">Radio settings</h2>
+      <span id="radio-connection" class="connection" aria-live="polite">Connecting…</span>
+    </div>
+    <form id="radio-form">
+      <fieldset id="radio-fields" disabled>
+        <div class="radio-grid">
+          <label>Radio profile<select name="profile" required></select></label>
+          <div class="device-field">
+            <label for="serial-device">Serial device</label>
+            <div class="device-row">
+              <select name="port" id="serial-device" aria-describedby="device-hint"></select>
+              <button type="button" class="secondary" id="refresh-devices">Refresh</button>
+            </div>
+            <small id="device-hint">Read devices connected to this server.</small>
+          </div>
+        </div>
+        <p id="profile-hint" class="profile-hint"></p>
+        <details class="radio-advanced">
+          <summary>Advanced radio settings</summary>
+          <div class="radio-grid">
+            <label>Channel<input name="channel" type="number" min="11" max="26" required></label>
+            <label>Baud rate<input name="baudrate" type="number" min="1" max="4000000" required></label>
+          </div>
+          <div class="checks">
+            <label><input name="rtscts" type="checkbox">RTS/CTS</label>
+            <label><input name="xonxoff" type="checkbox">XON/XOFF</label>
+          </div>
+        </details>
+        <div class="radio-actions">
+          <label><input name="enabled" type="checkbox">Enable radio</label>
+          <div class="radio-buttons">
+            <button type="button" id="reconnect-radio" class="secondary">Reconnect</button>
+            <button type="submit" id="save-radio">Save &amp; apply</button>
+          </div>
+        </div>
+      </fieldset>
+      <p id="radio-message" class="radio-message" aria-live="polite"></p>
+    </form>
+  </section>
+  <main id="tags"></main>
+
+  <template id="tag-template">
+    <article>
+      <h2></h2>
+      <p class="info"></p>
+      <div class="previews"></div>
+      <form class="settings">
+        <input name="alias" placeholder="Display name" aria-label="Display name">
+        <input name="interval" type="number" min="1" max="1440"
+               title="Check-in minutes" aria-label="Check-in minutes" value="1">
+        <button type="submit">Save settings</button>
+        <small aria-live="polite"></small>
+      </form>
+      <form class="image-upload">
+        <input name="file" type="file" accept="image/*" required aria-label="Image">
+        <label><input name="color" type="checkbox">Red</label>
+        <details>
+          <summary>Override hardware dimensions</summary>
+          <input name="width" type="number" placeholder="Width" aria-label="Width">
+          <input name="height" type="number" placeholder="Height" aria-label="Height">
+          <input name="rotation" type="number" value="270" placeholder="Rotation"
+                 aria-label="Rotation">
+        </details>
+        <button type="submit">Queue image</button>
+        <small aria-live="polite"></small>
+      </form>
+    </article>
+  </template>
+</body>
+</html>
