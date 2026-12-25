@@ -21,6 +21,17 @@ tags, without an ESP-based access point.
 See [PaperLink app documentation](paperlink/DOCS.md) for all settings, required radio
 firmware, connecting the OpenEPaperLink integration, migration and troubleshooting.
 
+## Integration with Home Assistant
+
+PaperLink acts as an access point for OpenEPaperLink displays, handling radio communication, tag discovery, and image transfers. It does not provide its own native Home Assistant integration.
+
+To control your displays directly from Home Assistant, use the existing [OpenEPaperLink integration](https://github.com/OpenEPaperLink/Home_Assistant_Integration), available through HACS.
+
+Once installed, configure the integration to connect to your PaperLink server using its IP address and exposed API port. This allows you to manage displays, monitor tag telemetry, and generate display content through Home Assistant scripts and automations.
+
+When running PaperLink as a Home Assistant App, ensure that the direct integration API is enabled and its port is exposed in the App's network configuration.
+
+
 ## Repository layout
 
 ```text
